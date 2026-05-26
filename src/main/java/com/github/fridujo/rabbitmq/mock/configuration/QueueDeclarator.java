@@ -3,16 +3,15 @@ package com.github.fridujo.rabbitmq.mock.configuration;
 import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
 import com.rabbitmq.client.AMQP;
 import com.rabbitmq.client.Channel;
-
 import com.github.fridujo.rabbitmq.mock.AmqArguments;
 import com.github.fridujo.rabbitmq.mock.MockChannel;
 
 public class QueueDeclarator {
 
     private final String queueName;
+
     private final Map<String, Object> queueArgs = new LinkedHashMap<>();
 
     private QueueDeclarator(String queueName) {
@@ -20,54 +19,46 @@ public class QueueDeclarator {
     }
 
     public static QueueDeclarator queue(String queueName) {
-        return new QueueDeclarator(queueName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static QueueDeclarator dynamicQueue() {
-        return queue("");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueueDeclarator withMessageTtl(long messageTtlInMs) {
-        queueArgs.put(AmqArguments.MESSAGE_TTL_KEY, messageTtlInMs);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public QueueDeclarator withDeadLetterExchange(String deadLetterExchange) {
-        queueArgs.put(AmqArguments.DEAD_LETTER_EXCHANGE_KEY, deadLetterExchange);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueueDeclarator withDeadLetterRoutingKey(String deadLetterRoutingKey) {
-        queueArgs.put(AmqArguments.DEAD_LETTER_ROUTING_KEY_KEY, deadLetterRoutingKey);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueueDeclarator withMaxLength(int maxLength) {
-        queueArgs.put(AmqArguments.QUEUE_MAX_LENGTH_KEY, maxLength);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueueDeclarator withMaxLengthBytes(int maxLengthBytes) {
-        queueArgs.put(AmqArguments.QUEUE_MAX_LENGTH_BYTES_KEY, maxLengthBytes);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueueDeclarator withOverflow(AmqArguments.Overflow overflow) {
-        queueArgs.put(AmqArguments.OVERFLOW_KEY, overflow.toString());
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public QueueDeclarator withMaxPriority(int maxPriority) {
-        queueArgs.put(AmqArguments.MAX_PRIORITY_KEY, maxPriority);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AMQP.Queue.DeclareOk declare(Channel channel) throws IOException {
-        return channel.queueDeclare(queueName, true, false, false, queueArgs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AMQP.Queue.DeclareOk declare(MockChannel channel) {
-        return channel.queueDeclare(queueName, true, false, false, queueArgs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

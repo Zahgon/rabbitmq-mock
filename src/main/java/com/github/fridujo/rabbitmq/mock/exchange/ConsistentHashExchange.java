@@ -6,7 +6,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import com.github.fridujo.rabbitmq.mock.AmqArguments;
 import com.github.fridujo.rabbitmq.mock.ReceiverPointer;
 import com.github.fridujo.rabbitmq.mock.ReceiverRegistry;
@@ -20,6 +19,7 @@ import com.rabbitmq.client.AMQP;
 public class ConsistentHashExchange extends SingleReceiverExchange {
 
     public static final String TYPE = "x-consistent-hash";
+
     private final List<Bucket> buckets = new ArrayList<>();
 
     public ConsistentHashExchange(String name, AmqArguments arguments, ReceiverRegistry receiverRegistry) {
@@ -28,20 +28,17 @@ public class ConsistentHashExchange extends SingleReceiverExchange {
 
     @Override
     protected Optional<ReceiverPointer> selectReceiver(String routingKey, AMQP.BasicProperties props) {
-        int bucketSelector = Math.abs(routingKey.hashCode()) % buckets.size();
-        return Optional.of(buckets.get(bucketSelector).receiverPointer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void bind(ReceiverPointer receiver, String routingKey, Map<String, Object> arguments) {
-        super.bind(receiver, routingKey, arguments);
-        buckets.addAll(bucketsFor(routingKey, receiver));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unbind(ReceiverPointer receiver, String routingKey, Map<String, Object> arguments) {
-        super.unbind(receiver, routingKey, arguments);
-        buckets.removeIf(b -> b.receiverPointer.equals(receiver));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,13 +58,11 @@ public class ConsistentHashExchange extends SingleReceiverExchange {
 
     private List<Bucket> bucketsFor(String routingKey, ReceiverPointer receiverPointer) {
         int weight = routingKeyToWeight(routingKey);
-        return Stream.generate(() -> receiverPointer)
-            .map(Bucket::new)
-            .limit(weight)
-            .collect(Collectors.toList());
+        return Stream.generate(() -> receiverPointer).map(Bucket::new).limit(weight).collect(Collectors.toList());
     }
 
     public static final class Bucket {
+
         private final ReceiverPointer receiverPointer;
 
         public Bucket(ReceiverPointer receiverPointer) {

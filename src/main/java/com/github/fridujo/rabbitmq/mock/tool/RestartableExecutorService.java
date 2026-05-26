@@ -13,6 +13,7 @@ import java.util.function.Supplier;
 public class RestartableExecutorService implements ExecutorService {
 
     private final Supplier<ExecutorService> executorServiceFactory;
+
     private ExecutorService delegate;
 
     public RestartableExecutorService(Supplier<ExecutorService> executorServiceFactory) {
@@ -22,74 +23,74 @@ public class RestartableExecutorService implements ExecutorService {
 
     @Override
     public void shutdown() {
-        delegate.shutdown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List<Runnable> shutdownNow() {
-        return delegate.shutdownNow();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isShutdown() {
-        return delegate.isShutdown();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isTerminated() {
-        return delegate.isTerminated();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean awaitTermination(long timeout, TimeUnit unit) throws InterruptedException {
-        return delegate.awaitTermination(timeout, unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Future<T> submit(Callable<T> task) {
-        return delegate.submit(task);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> Future<T> submit(Runnable task, T result) {
-        return delegate.submit(task, result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Future<?> submit(Runnable task) {
-        return delegate.submit(task);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> List<Future<T>> invokeAll(Collection<? extends Callable<T>> tasks) throws InterruptedException {
-        return delegate.invokeAll(tasks);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> List<Future<T>> invokeAll(Collection<? extends Callable<T>> tasks, long timeout, TimeUnit unit) throws InterruptedException {
-        return delegate.invokeAll(tasks, timeout, unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T invokeAny(Collection<? extends Callable<T>> tasks) throws InterruptedException, ExecutionException {
-        return delegate.invokeAny(tasks);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T invokeAny(Collection<? extends Callable<T>> tasks, long timeout, TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException {
-        return delegate.invokeAny(tasks, timeout, unit);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void execute(Runnable command) {
-        delegate.execute(command);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public synchronized void restart() {
-        this.delegate = executorServiceFactory.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ExecutorService getDelegate() {
-        return delegate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

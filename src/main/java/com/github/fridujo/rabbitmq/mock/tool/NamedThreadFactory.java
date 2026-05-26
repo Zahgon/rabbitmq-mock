@@ -7,7 +7,9 @@ import java.util.function.Function;
 public class NamedThreadFactory implements ThreadFactory {
 
     private final ThreadGroup group;
+
     private final AtomicInteger threadNumber = new AtomicInteger(1);
+
     private final Function<Integer, String> nameCreator;
 
     public NamedThreadFactory(Function<Integer, String> nameCreator) {
@@ -18,6 +20,6 @@ public class NamedThreadFactory implements ThreadFactory {
 
     @Override
     public Thread newThread(Runnable r) {
-        return new Thread(group, r, nameCreator.apply(threadNumber.getAndIncrement()), 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

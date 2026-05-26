@@ -4,12 +4,10 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
-
 import com.rabbitmq.client.AMQP;
 import com.rabbitmq.client.Consumer;
 import com.rabbitmq.client.GetResponse;
 import com.rabbitmq.client.impl.AMQImpl;
-
 import com.github.fridujo.rabbitmq.mock.configuration.Configuration;
 import com.github.fridujo.rabbitmq.mock.exchange.MockDefaultExchange;
 import com.github.fridujo.rabbitmq.mock.exchange.MockExchange;
@@ -18,136 +16,97 @@ import com.github.fridujo.rabbitmq.mock.exchange.MockExchangeFactory;
 public class MockNode implements ReceiverRegistry, TransactionalOperations {
 
     private final Configuration configuration = new Configuration();
-    private final MockExchangeFactory mockExchangeFactory = new MockExchangeFactory(configuration);
-    private final MockDefaultExchange defaultExchange = new MockDefaultExchange(this);
-    private final Map<String, MockExchange> exchanges = new ConcurrentHashMap<>();
-    private final Map<String, MockQueue> queues = new ConcurrentHashMap<>();
-    private final RandomStringGenerator consumerTagGenerator = new RandomStringGenerator(
-        "amq.ctag-",
-        "1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
-        22);
 
+    private final MockExchangeFactory mockExchangeFactory = new MockExchangeFactory(configuration);
+
+    private final MockDefaultExchange defaultExchange = new MockDefaultExchange(this);
+
+    private final Map<String, MockExchange> exchanges = new ConcurrentHashMap<>();
+
+    private final Map<String, MockQueue> queues = new ConcurrentHashMap<>();
+
+    private final RandomStringGenerator consumerTagGenerator = new RandomStringGenerator("amq.ctag-", "1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz", 22);
 
     public MockNode() {
         exchanges.put(MockDefaultExchange.NAME, defaultExchange);
     }
 
     public boolean basicPublish(String exchangeName, String routingKey, boolean mandatory, boolean immediate, AMQP.BasicProperties props, byte[] body) {
-        MockExchange exchange = getExchangeUnchecked(exchangeName);
-        return exchange.publish(null, routingKey, props, body);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String basicConsume(String queueName, boolean autoAck, String consumerTag, boolean noLocal, boolean exclusive, Map<String, Object> arguments, Consumer callback, Supplier<Long> deliveryTagSupplier, MockConnection mockConnection, MockChannel mockChannel) {
-        final String definitiveConsumerTag;
-        if ("".equals(consumerTag)) {
-            definitiveConsumerTag = consumerTagGenerator.generate();
-        } else {
-            definitiveConsumerTag = consumerTag;
-        }
-
-        getQueueUnchecked(queueName).basicConsume(definitiveConsumerTag, callback, autoAck, deliveryTagSupplier, mockConnection, mockChannel);
-
-        return definitiveConsumerTag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<MockQueue> getQueue(String name) {
-        return Optional.ofNullable(queues.get(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AMQP.Exchange.DeclareOk exchangeDeclare(String exchangeName, String type, boolean durable, boolean autoDelete, boolean internal, Map<String, Object> arguments) {
-        exchanges.putIfAbsent(exchangeName, mockExchangeFactory.build(exchangeName, type, new AmqArguments(arguments), this));
-        return new AMQImpl.Exchange.DeclareOk();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AMQP.Exchange.DeleteOk exchangeDelete(String exchange) {
-        exchanges.remove(exchange);
-        return new AMQImpl.Exchange.DeleteOk();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AMQP.Exchange.BindOk exchangeBind(String destinationName, String sourceName, String routingKey, Map<String, Object> arguments) {
-        MockExchange source = getExchangeUnchecked(sourceName);
-        MockExchange destination = getExchangeUnchecked(destinationName);
-        source.bind(destination.pointer(), routingKey, arguments);
-        return new AMQImpl.Exchange.BindOk();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AMQP.Exchange.UnbindOk exchangeUnbind(String destinationName, String sourceName, String routingKey, Map<String, Object> arguments) {
-        MockExchange source = getExchangeUnchecked(sourceName);
-        MockExchange destination = getExchangeUnchecked(destinationName);
-        source.unbind(destination.pointer(), routingKey, arguments);
-        return new AMQImpl.Exchange.UnbindOk();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AMQP.Queue.DeclareOk queueDeclare(String queueName, boolean durable, boolean exclusive, boolean autoDelete, Map<String, Object> arguments) {
-        queues.putIfAbsent(queueName, new MockQueue(queueName, new AmqArguments(arguments), this));
-        return new AMQP.Queue.DeclareOk.Builder()
-            .queue(queueName)
-            .build();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AMQP.Queue.DeleteOk queueDelete(String queueName, boolean ifUnused, boolean ifEmpty) {
-        Optional<MockQueue> queue = Optional.ofNullable(queues.remove(queueName));
-        queue.ifPresent(MockQueue::notifyDeleted);
-        return new AMQImpl.Queue.DeleteOk(queue.map(MockQueue::messageCount).orElse(0));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AMQP.Queue.BindOk queueBind(String queueName, String exchangeName, String routingKey, Map<String, Object> arguments) {
-        MockExchange exchange = getExchangeUnchecked(exchangeName);
-        MockQueue queue = getQueueUnchecked(queueName);
-        exchange.bind(queue.pointer(), routingKey, arguments);
-        return new AMQImpl.Queue.BindOk();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AMQP.Queue.UnbindOk queueUnbind(String queueName, String exchangeName, String routingKey, Map<String, Object> arguments) {
-        MockExchange exchange = getExchangeUnchecked(exchangeName);
-        MockQueue queue = getQueueUnchecked(queueName);
-        exchange.unbind(queue.pointer(), routingKey, arguments);
-        return new AMQImpl.Queue.UnbindOk();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AMQP.Queue.PurgeOk queuePurge(String queueName) {
-        MockQueue queue = getQueueUnchecked(queueName);
-        int messageCount = queue.purge();
-        return new AMQImpl.Queue.PurgeOk(messageCount);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public GetResponse basicGet(String queueName, boolean autoAck, Supplier<Long> deliveryTagSupplier) {
-        MockQueue queue = getQueueUnchecked(queueName);
-        return queue.basicGet(autoAck, deliveryTagSupplier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void basicAck(long deliveryTag, boolean multiple) {
-        queues.values().forEach(q -> q.basicAck(deliveryTag, multiple));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void basicNack(long deliveryTag, boolean multiple, boolean requeue) {
-        queues.values().forEach(q -> q.basicNack(deliveryTag, multiple, requeue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void basicReject(long deliveryTag, boolean requeue) {
-        queues.values().forEach(q -> q.basicReject(deliveryTag, requeue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void basicCancel(String consumerTag) {
-        queues.values().forEach(q -> q.basicCancel(consumerTag));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AMQP.Basic.RecoverOk basicRecover(boolean requeue) {
-        queues.values().forEach(q -> q.basicRecover(requeue));
-        return new AMQImpl.Basic.RecoverOk();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Optional<Receiver> getReceiver(ReceiverPointer receiverPointer) {
-        final Optional<Receiver> receiver;
-        if (receiverPointer.type == ReceiverPointer.Type.EXCHANGE) {
-            receiver = Optional.ofNullable(exchanges.get(receiverPointer.name));
-        } else {
-            receiver = Optional.ofNullable(queues.get(receiverPointer.name));
-        }
-        return receiver;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     private MockExchange getExchangeUnchecked(String exchangeName) {
         if (!exchanges.containsKey(exchangeName)) {
@@ -164,29 +123,26 @@ public class MockNode implements ReceiverRegistry, TransactionalOperations {
     }
 
     Optional<MockExchange> getExchange(String name) {
-        return Optional.ofNullable(exchanges.get(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int messageCount(String queueName) {
-        MockQueue queue = getQueueUnchecked(queueName);
-        return queue.messageCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long consumerCount(String queueName) {
-        MockQueue queue = getQueueUnchecked(queueName);
-        return queue.consumerCount();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MockNode restartDeliveryLoops() {
-        queues.values().forEach(MockQueue::restartDeliveryLoop);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void close(MockConnection mockConnection) {
-        queues.values().forEach(q -> q.close(mockConnection));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Configuration getConfiguration() {
-        return configuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

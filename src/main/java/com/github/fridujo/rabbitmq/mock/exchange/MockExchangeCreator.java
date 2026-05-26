@@ -7,7 +7,7 @@ import com.github.fridujo.rabbitmq.mock.ReceiverRegistry;
 public interface MockExchangeCreator {
 
     static TypedMockExchangeCreator creatorWithExchangeType(String type, MockExchangeCreator creator) {
-        return new TypedMockExchangeCreatorImpl(type, creator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     BindableMockExchange createMockExchange(String exchangeName, AmqArguments arguments, ReceiverRegistry receiverRegistry);
@@ -15,6 +15,7 @@ public interface MockExchangeCreator {
     public final class TypedMockExchangeCreatorImpl implements TypedMockExchangeCreator {
 
         private final String type;
+
         private final MockExchangeCreator creator;
 
         public TypedMockExchangeCreatorImpl(String type, MockExchangeCreator creator) {
@@ -24,12 +25,12 @@ public interface MockExchangeCreator {
 
         @Override
         public String getType() {
-            return type;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public BindableMockExchange createMockExchange(String exchangeName, AmqArguments arguments, ReceiverRegistry receiverRegistry) {
-            return creator.createMockExchange(exchangeName, arguments, receiverRegistry);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

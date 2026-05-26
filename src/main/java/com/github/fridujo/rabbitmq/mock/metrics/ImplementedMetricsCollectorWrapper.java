@@ -23,61 +23,61 @@ public class ImplementedMetricsCollectorWrapper implements MetricsCollectorWrapp
 
     @Override
     public void newConnection(Connection connection) {
-        mc().newConnection(connection);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void closeConnection(Connection connection) {
-        mc().closeConnection(connection);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void newChannel(Channel channel) {
-        mc().newChannel(channel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void closeChannel(Channel channel) {
-        mc().closeChannel(channel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicPublish(Channel channel) {
-        mc().basicPublish(channel);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void consumedMessage(Channel channel, long deliveryTag, boolean autoAck) {
-        mc().consumedMessage(channel, deliveryTag, autoAck);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void consumedMessage(Channel channel, long deliveryTag, String consumerTag) {
-        mc().consumedMessage(channel, deliveryTag, consumerTag);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicAck(Channel channel, long deliveryTag, boolean multiple) {
-        mc().basicAck(channel, deliveryTag, multiple);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicNack(Channel channel, long deliveryTag) {
-        mc().basicNack(channel, deliveryTag);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicReject(Channel channel, long deliveryTag) {
-        mc().basicReject(channel, deliveryTag);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicConsume(Channel channel, String consumerTag, boolean autoAck) {
-        mc().basicConsume(channel, consumerTag, autoAck);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicCancel(Channel channel, String consumerTag) {
-        mc().basicCancel(channel, consumerTag);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

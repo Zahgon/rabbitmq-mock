@@ -6,7 +6,9 @@ import java.util.stream.Collectors;
 class RandomStringGenerator {
 
     private final String prefix;
+
     private final char[] availableCharacters;
+
     private final int length;
 
     RandomStringGenerator(String prefix, String availableCharacters, int length) {
@@ -16,9 +18,6 @@ class RandomStringGenerator {
     }
 
     String generate() {
-        return prefix + new Random().ints(length, 0, availableCharacters.length)
-            .mapToObj(i -> availableCharacters[i])
-            .map(String::valueOf)
-            .collect(Collectors.joining());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

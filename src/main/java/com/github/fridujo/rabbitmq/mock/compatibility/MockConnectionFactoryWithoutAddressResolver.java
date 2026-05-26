@@ -7,7 +7,6 @@ import com.github.fridujo.rabbitmq.mock.metrics.MetricsCollectorWrapper;
 import com.rabbitmq.client.Address;
 import com.rabbitmq.client.Connection;
 import com.rabbitmq.client.ConnectionFactory;
-
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 
@@ -18,12 +17,10 @@ public class MockConnectionFactoryWithoutAddressResolver extends ConfigurableCon
     }
 
     public Connection newConnection(ExecutorService executor, List<Address> addrs, String clientProvidedName) {
-        return newConnection();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MockConnection newConnection() {
-        MetricsCollectorWrapper metricsCollectorWrapper = MetricsCollectorWrapper.Builder.build(this);
-        MockConnection mockConnection = new MockConnection(mockNode, metricsCollectorWrapper);
-        return mockConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

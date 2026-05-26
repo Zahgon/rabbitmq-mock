@@ -2,7 +2,6 @@ package com.github.fridujo.rabbitmq.mock.exchange;
 
 import java.util.Map;
 import java.util.stream.Stream;
-
 import com.github.fridujo.rabbitmq.mock.AmqArguments;
 import com.github.fridujo.rabbitmq.mock.ReceiverPointer;
 import com.github.fridujo.rabbitmq.mock.ReceiverRegistry;
@@ -15,10 +14,7 @@ public abstract class MultipleReceiverExchange extends BindableMockExchange {
     }
 
     protected Stream<ReceiverPointer> matchingReceivers(String routingKey, AMQP.BasicProperties props) {
-        return bindConfigurations
-            .stream()
-            .filter(bindConfiguration -> match(bindConfiguration, routingKey, props.getHeaders()))
-            .map(BindableMockExchange.BindConfiguration::receiverPointer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract boolean match(BindableMockExchange.BindConfiguration bindConfiguration, String routingKey, Map<String, Object> headers);

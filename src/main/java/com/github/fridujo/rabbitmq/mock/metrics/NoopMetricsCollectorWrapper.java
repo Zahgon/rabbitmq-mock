@@ -4,63 +4,64 @@ import com.rabbitmq.client.Channel;
 import com.rabbitmq.client.Connection;
 
 public class NoopMetricsCollectorWrapper implements MetricsCollectorWrapper {
+
     @Override
     public void newConnection(Connection connection) {
-        // no implementation
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void closeConnection(Connection connection) {
-        // no implementation
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void newChannel(Channel channel) {
-        // no implementation
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void closeChannel(Channel channel) {
-        // no implementation
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicPublish(Channel channel) {
-        // no implementation
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void consumedMessage(Channel channel, long deliveryTag, boolean autoAck) {
-        // no implementation
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void consumedMessage(Channel channel, long deliveryTag, String consumerTag) {
-        // no implementation
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicAck(Channel channel, long deliveryTag, boolean multiple) {
-        // no implementation
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicNack(Channel channel, long deliveryTag) {
-        // no implementation
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicReject(Channel channel, long deliveryTag) {
-        // no implementation
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicConsume(Channel channel, String consumerTag, boolean autoAck) {
-        // no implementation
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicCancel(Channel channel, String consumerTag) {
-        // no implementation
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

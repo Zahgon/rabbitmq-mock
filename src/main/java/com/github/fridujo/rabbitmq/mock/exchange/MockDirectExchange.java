@@ -1,7 +1,6 @@
 package com.github.fridujo.rabbitmq.mock.exchange;
 
 import java.util.Map;
-
 import com.github.fridujo.rabbitmq.mock.AmqArguments;
 import com.github.fridujo.rabbitmq.mock.ReceiverRegistry;
 
@@ -15,6 +14,6 @@ public class MockDirectExchange extends MultipleReceiverExchange {
 
     @Override
     protected boolean match(BindConfiguration bindConfiguration, String routingKey, Map<String, Object> headers) {
-        return bindConfiguration.bindingKey.equals(routingKey);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

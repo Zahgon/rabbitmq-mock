@@ -10,10 +10,8 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import com.github.fridujo.rabbitmq.mock.exchange.MockExchange;
 import com.github.fridujo.rabbitmq.mock.metrics.MetricsCollectorWrapper;
 import com.rabbitmq.client.AMQP;
@@ -36,25 +34,37 @@ import com.rabbitmq.client.Return;
 import com.rabbitmq.client.impl.AMQImpl;
 
 public class MockChannel implements Channel {
+
     public static final String DIRECT_REPLY_TO_QUEUE = "amq.rabbitmq.reply-to";
+
     private static final Logger LOGGER = LoggerFactory.getLogger(MockChannel.class);
+
     private final int channelNumber;
+
     private final MockNode node;
+
     private final MockConnection mockConnection;
+
     private final MetricsCollectorWrapper metricsCollectorWrapper;
+
     private final AtomicBoolean opened = new AtomicBoolean(true);
+
     private final AtomicLong deliveryTagSequence = new AtomicLong();
-    private final RandomStringGenerator queueNameGenerator = new RandomStringGenerator(
-        "amq.gen-",
-        "1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
-        22);
+
+    private final RandomStringGenerator queueNameGenerator = new RandomStringGenerator("amq.gen-", "1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz", 22);
+
     private final Set<ConfirmListener> confirmListeners = new HashSet<>();
+
     private final Set<ReturnListener> returnListeners = new HashSet<>();
 
     private final String directReplyToQueue;
+
     private String lastGeneratedQueueName;
+
     private Transaction transaction;
+
     private boolean confirmMode = false;
+
     private long nextPublishSeqNo = 1L;
 
     public MockChannel(int channelNumber, MockNode node, MockConnection mockConnection, MetricsCollectorWrapper metricsCollectorWrapper) {
@@ -62,608 +72,513 @@ public class MockChannel implements Channel {
         this.node = node;
         this.mockConnection = mockConnection;
         this.metricsCollectorWrapper = metricsCollectorWrapper;
-        
-        this.directReplyToQueue = 
-            node
-                .queueDeclare(generateIfEmpty(""),false, true, true, Collections.emptyMap())
-                .getQueue();
-
+        this.directReplyToQueue = node.queueDeclare(generateIfEmpty(""), false, true, true, Collections.emptyMap()).getQueue();
         metricsCollectorWrapper.newChannel(this);
     }
 
     @Override
     public int getChannelNumber() {
-        return channelNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MockConnection getConnection() {
-        return mockConnection;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        // Called by RabbitTemplate#execute, RabbitTemplate#send, BlockingQueueConsumer#stop
-        close(AMQP.REPLY_SUCCESS, "OK");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close(int closeCode, String closeMessage) {
-        metricsCollectorWrapper.closeChannel(this);
-        opened.set(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void abort() {
-        abort(AMQP.REPLY_SUCCESS, "OK");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void abort(int closeCode, String closeMessage) {
-        close(closeCode, closeMessage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addReturnListener(ReturnListener listener) {
-        returnListeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReturnListener addReturnListener(ReturnCallback returnCallback) {
-        ReturnListener l = new ReturnListenerAdapter(returnCallback);
-        returnListeners.add(l);
-        return l;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean removeReturnListener(ReturnListener listener) {
-        return returnListeners.remove(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clearReturnListeners() {
-        returnListeners.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addConfirmListener(ConfirmListener listener) {
-        confirmListeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ConfirmListener addConfirmListener(ConfirmCallback ackCallback, ConfirmCallback nackCallback) {
-        ConfirmListener confirmListener = new ConfirmListenerWrapper(ackCallback, nackCallback);
-        addConfirmListener(confirmListener);
-        return confirmListener;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean removeConfirmListener(ConfirmListener listener) {
-        return confirmListeners.remove(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clearConfirmListeners() {
-        confirmListeners.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Consumer getDefaultConsumer() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setDefaultConsumer(Consumer consumer) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicQos(int prefetchSize, int prefetchCount, boolean global) {
-        // Nothing to be done
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicQos(int prefetchCount, boolean global) {
-        basicQos(0, prefetchCount, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicQos(int prefetchCount) {
-        // Called when BlockingQueueConsumer#start
-        basicQos(prefetchCount, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicPublish(String exchange, String routingKey, AMQP.BasicProperties props, byte[] body) {
-        basicPublish(exchange, routingKey, false, props, body);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicPublish(String exchange, String routingKey, boolean mandatory, AMQP.BasicProperties props, byte[] body) {
-        basicPublish(exchange, routingKey, mandatory, false, props, body);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicPublish(String exchange, String routingKey, boolean mandatory, boolean immediate, AMQP.BasicProperties props, byte[] body) {
-        if (props != null && DIRECT_REPLY_TO_QUEUE.equals(props.getReplyTo())) {
-            props = props.builder().replyTo(directReplyToQueue).build();
-        }
-        boolean delivered = getTransactionOrNode().basicPublish(exchange, routingKey, mandatory, immediate, nullToEmpty(props), body);
-        if (!delivered && mandatory) {
-            for (ReturnListener returnListener : returnListeners) {
-                try {
-                    returnListener.handleReturn(312, "No route", exchange, routingKey, props, body);
-                } catch (IOException | RuntimeException e) {
-                    LOGGER.warn("ConfirmListener threw an exception " + returnListener, e);
-                }
-            }
-        }
-        metricsCollectorWrapper.basicPublish(this);
-        if (confirmMode) {
-            safelyInvokeConfirmListeners();
-            nextPublishSeqNo++;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Exchange.DeclareOk exchangeDeclare(String exchange, String type) throws IOException {
-        return exchangeDeclare(exchange, type, false, true, false, Collections.emptyMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Exchange.DeclareOk exchangeDeclare(String exchange, BuiltinExchangeType type) throws IOException {
-        return exchangeDeclare(exchange, type, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Exchange.DeclareOk exchangeDeclare(String exchange, String type, boolean durable) throws IOException {
-        return exchangeDeclare(exchange, type, durable, true, Collections.emptyMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Exchange.DeclareOk exchangeDeclare(String exchange, BuiltinExchangeType type, boolean durable) throws IOException {
-        return exchangeDeclare(exchange, type, durable, true, Collections.emptyMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Exchange.DeclareOk exchangeDeclare(String exchange, String type, boolean durable, boolean autoDelete, Map<String, Object> arguments) throws IOException {
-        return exchangeDeclare(exchange, type, durable, autoDelete, false, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Exchange.DeclareOk exchangeDeclare(String exchange, BuiltinExchangeType type, boolean durable, boolean autoDelete, Map<String, Object> arguments) throws IOException {
-        return exchangeDeclare(exchange, type, durable, autoDelete, false, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Exchange.DeclareOk exchangeDeclare(String exchangeName, String type, boolean durable, boolean autoDelete, boolean internal, Map<String, Object> arguments) throws IOException {
-        Optional<MockExchange> exchange = node.getExchange(exchangeName);
-        if (exchange.isPresent() && !exchange.get().getType().equals(type)) {
-            throw AmqpExceptions.inequivalentExchangeRedeclare(this, "/", exchangeName, exchange.get().getType(), type);
-        }
-        return node.exchangeDeclare(exchangeName, type, durable, autoDelete, internal, nullToEmpty(arguments));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Exchange.DeclareOk exchangeDeclare(String exchange, BuiltinExchangeType type, boolean durable, boolean autoDelete, boolean internal, Map<String, Object> arguments) throws IOException {
-        return exchangeDeclare(exchange, type.getType(), durable, autoDelete, internal, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void exchangeDeclareNoWait(String exchange, String type, boolean durable, boolean autoDelete, boolean internal, Map<String, Object> arguments) throws IOException {
-        exchangeDeclare(exchange, type, durable, autoDelete, internal, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void exchangeDeclareNoWait(String exchange, BuiltinExchangeType type, boolean durable, boolean autoDelete, boolean internal, Map<String, Object> arguments) throws IOException {
-        exchangeDeclareNoWait(exchange, type.getType(), durable, autoDelete, internal, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Exchange.DeclareOk exchangeDeclarePassive(String name) throws IOException {
-        if (!node.getExchange(name).isPresent()) {
-            throw AmqpExceptions.exchangeNotFound(this, "/", name);
-        }
-        return new AMQImpl.Exchange.DeclareOk();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Exchange.DeleteOk exchangeDelete(String exchange, boolean ifUnused) {
-        return node.exchangeDelete(exchange);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void exchangeDeleteNoWait(String exchange, boolean ifUnused) {
-        exchangeDelete(exchange, ifUnused);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Exchange.DeleteOk exchangeDelete(String exchange) {
-        return exchangeDelete(exchange, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Exchange.BindOk exchangeBind(String destination, String source, String routingKey) {
-        return exchangeBind(destination, source, routingKey, Collections.emptyMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Exchange.BindOk exchangeBind(String destination, String source, String routingKey, Map<String, Object> arguments) {
-        return node.exchangeBind(destination, source, routingKey, nullToEmpty(arguments));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void exchangeBindNoWait(String destination, String source, String routingKey, Map<String, Object> arguments) {
-        exchangeBind(destination, source, routingKey, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Exchange.UnbindOk exchangeUnbind(String destination, String source, String routingKey) {
-        return exchangeUnbind(destination, source, routingKey, Collections.emptyMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Exchange.UnbindOk exchangeUnbind(String destination, String source, String routingKey, Map<String, Object> arguments) {
-        return node.exchangeUnbind(destination, source, routingKey, nullToEmpty(arguments));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void exchangeUnbindNoWait(String destination, String source, String routingKey, Map<String, Object> arguments) {
-        exchangeUnbind(destination, source, routingKey, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Queue.DeclareOk queueDeclare() {
-        return queueDeclare("", false, true, true, Collections.emptyMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Queue.DeclareOk queueDeclare(String queue, boolean durable, boolean exclusive, boolean autoDelete, Map<String, Object> arguments) {
-        return node.queueDeclare(generateIfEmpty(queue), durable, exclusive, autoDelete, nullToEmpty(arguments));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void queueDeclareNoWait(String queue, boolean durable, boolean exclusive, boolean autoDelete, Map<String, Object> arguments) {
-        queueDeclare(queue, durable, exclusive, autoDelete, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Queue.DeclareOk queueDeclarePassive(String queueName) throws IOException {
-        if (DIRECT_REPLY_TO_QUEUE.equals(queueName)) {
-            return new AMQImpl.Queue.DeclareOk(queueName, 0, 0);
-        }
-        String definitiveQueueName = lastGeneratedIfEmpty(queueName);
-        Optional<MockQueue> queue = node.getQueue(definitiveQueueName);
-        if (!queue.isPresent()) {
-            throw AmqpExceptions.queueNotFound(this, "/", queueName);
-        }
-        return new AMQImpl.Queue.DeclareOk(definitiveQueueName, queue.get().messageCount(), queue.get().consumerCount());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Queue.DeleteOk queueDelete(String queue) {
-        return queueDelete(queue, false, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Queue.DeleteOk queueDelete(String queue, boolean ifUnused, boolean ifEmpty) {
-        return node.queueDelete(lastGeneratedIfEmpty(queue), ifUnused, ifEmpty);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void queueDeleteNoWait(String queue, boolean ifUnused, boolean ifEmpty) {
-        queueDelete(queue, ifUnused, ifEmpty);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Queue.BindOk queueBind(String queue, String exchange, String routingKey) {
-        return queueBind(queue, exchange, routingKey, Collections.emptyMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Queue.BindOk queueBind(String queue, String exchange, String routingKey, Map<String, Object> arguments) {
-        return node.queueBind(lastGeneratedIfEmpty(queue), exchange, routingKey, nullToEmpty(arguments));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void queueBindNoWait(String queue, String exchange, String routingKey, Map<String, Object> arguments) {
-        queueBind(queue, exchange, routingKey, arguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Queue.UnbindOk queueUnbind(String queue, String exchange, String routingKey) {
-        return queueUnbind(queue, exchange, routingKey, Collections.emptyMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Queue.UnbindOk queueUnbind(String queue, String exchange, String routingKey, Map<String, Object> arguments) {
-        return node.queueUnbind(lastGeneratedIfEmpty(queue), exchange, routingKey, nullToEmpty(arguments));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Queue.PurgeOk queuePurge(String queue) {
-        return node.queuePurge(lastGeneratedIfEmpty(queue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public GetResponse basicGet(String queue, boolean autoAck) {
-        if (DIRECT_REPLY_TO_QUEUE.equals(queue)) {
-            queue = directReplyToQueue;
-
-            if (!autoAck) {
-                throw new IllegalStateException("direct reply-to requires autoAck");
-            }
-        }
-        
-        GetResponse getResponse = node.basicGet(lastGeneratedIfEmpty(queue), autoAck, this::nextDeliveryTag);
-        if (getResponse != null) {
-            metricsCollectorWrapper.consumedMessage(this, getResponse.getEnvelope().getDeliveryTag(), autoAck);
-        }
-        return getResponse;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicAck(long deliveryTag, boolean multiple) {
-        getTransactionOrNode().basicAck(deliveryTag, multiple);
-        metricsCollectorWrapper.basicAck(this, deliveryTag, multiple);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicNack(long deliveryTag, boolean multiple, boolean requeue) {
-        getTransactionOrNode().basicNack(deliveryTag, multiple, requeue);
-        metricsCollectorWrapper.basicNack(this, deliveryTag);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicReject(long deliveryTag, boolean requeue) {
-        getTransactionOrNode().basicReject(deliveryTag, requeue);
-        metricsCollectorWrapper.basicReject(this, deliveryTag);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, Consumer callback) {
-        return basicConsume(queue, false, callback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, DeliverCallback deliverCallback, CancelCallback cancelCallback) {
-        return basicConsume(queue, false, deliverCallback, cancelCallback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, DeliverCallback deliverCallback, ConsumerShutdownSignalCallback shutdownSignalCallback) {
-        return basicConsume(queue, false, deliverCallback, shutdownSignalCallback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, DeliverCallback deliverCallback, CancelCallback cancelCallback, ConsumerShutdownSignalCallback shutdownSignalCallback) {
-        return basicConsume(queue, false, deliverCallback, cancelCallback, shutdownSignalCallback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, boolean autoAck, Consumer callback) {
-        return basicConsume(queue, autoAck, Collections.emptyMap(), callback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, boolean autoAck, DeliverCallback deliverCallback, CancelCallback cancelCallback) {
-        return basicConsume(queue, autoAck, Collections.emptyMap(), deliverCallback, cancelCallback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, boolean autoAck, DeliverCallback deliverCallback, ConsumerShutdownSignalCallback shutdownSignalCallback) {
-        return basicConsume(queue, autoAck, Collections.emptyMap(), deliverCallback, shutdownSignalCallback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, boolean autoAck, DeliverCallback deliverCallback, CancelCallback cancelCallback, ConsumerShutdownSignalCallback shutdownSignalCallback) {
-        return basicConsume(queue, autoAck, Collections.emptyMap(), deliverCallback, cancelCallback, shutdownSignalCallback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, boolean autoAck, Map<String, Object> arguments, Consumer callback) {
-        return basicConsume(queue, autoAck, "", false, false, arguments, callback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, boolean autoAck, Map<String, Object> arguments, DeliverCallback deliverCallback, CancelCallback cancelCallback) {
-        return basicConsume(queue, autoAck, arguments, deliverCallback, cancelCallback, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, boolean autoAck, Map<String, Object> arguments, DeliverCallback deliverCallback, ConsumerShutdownSignalCallback shutdownSignalCallback) {
-        return basicConsume(queue, autoAck, arguments, deliverCallback, null, shutdownSignalCallback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, boolean autoAck, Map<String, Object> arguments, DeliverCallback deliverCallback, CancelCallback cancelCallback, ConsumerShutdownSignalCallback shutdownSignalCallback) {
-        return basicConsume(queue, autoAck, "", false, false, arguments, deliverCallback, cancelCallback, shutdownSignalCallback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, boolean autoAck, String consumerTag, Consumer callback) {
-        return basicConsume(queue, autoAck, consumerTag, false, false, Collections.emptyMap(), callback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, boolean autoAck, String consumerTag, DeliverCallback deliverCallback, CancelCallback cancelCallback) {
-        return basicConsume(queue, autoAck, consumerTag, deliverCallback, cancelCallback, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, boolean autoAck, String consumerTag, DeliverCallback deliverCallback, ConsumerShutdownSignalCallback shutdownSignalCallback) {
-        return basicConsume(queue, autoAck, consumerTag, deliverCallback, null, shutdownSignalCallback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, boolean autoAck, String consumerTag, DeliverCallback deliverCallback, CancelCallback cancelCallback, ConsumerShutdownSignalCallback shutdownSignalCallback) {
-        return basicConsume(queue, autoAck, consumerTag, false, false, Collections.emptyMap(), deliverCallback, cancelCallback, shutdownSignalCallback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, boolean autoAck, String consumerTag, boolean noLocal, boolean exclusive, Map<String, Object> arguments, Consumer callback) {
-        if (DIRECT_REPLY_TO_QUEUE.equals(queue)) {
-            queue = directReplyToQueue;
-            
-            if (!autoAck) {
-                throw new IllegalStateException("direct reply-to requires autoAck");
-            }
-        }
-        String serverConsumerTag = node.basicConsume(lastGeneratedIfEmpty(queue), autoAck, consumerTag, noLocal, exclusive, nullToEmpty(arguments), callback, this::nextDeliveryTag, mockConnection, this);
-        metricsCollectorWrapper.basicConsume(this, serverConsumerTag, autoAck);
-        return serverConsumerTag;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, boolean autoAck, String consumerTag, boolean noLocal, boolean exclusive, Map<String, Object> arguments, DeliverCallback deliverCallback, CancelCallback cancelCallback) {
-        return basicConsume(queue, autoAck, consumerTag, noLocal, exclusive, arguments, deliverCallback, cancelCallback, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, boolean autoAck, String consumerTag, boolean noLocal, boolean exclusive, Map<String, Object> arguments, DeliverCallback deliverCallback, ConsumerShutdownSignalCallback shutdownSignalCallback) {
-        return basicConsume(queue, autoAck, consumerTag, noLocal, exclusive, arguments, deliverCallback, null, shutdownSignalCallback);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String basicConsume(String queue, boolean autoAck, String consumerTag, boolean noLocal, boolean exclusive, Map<String, Object> arguments, DeliverCallback deliverCallback, CancelCallback cancelCallback, ConsumerShutdownSignalCallback shutdownSignalCallback) {
-        return basicConsume(queue, autoAck, consumerTag, noLocal, exclusive, arguments, new ConsumerWrapper(deliverCallback, cancelCallback, shutdownSignalCallback));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicCancel(String consumerTag) {
-        // Called when BlockingQueueConsumer#basicCancel (after AbstractMessageListenerContainer#stop)
-        node.basicCancel(consumerTag);
-        metricsCollectorWrapper.basicCancel(this, consumerTag);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Basic.RecoverOk basicRecover() {
-        return basicRecover(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Basic.RecoverOk basicRecover(boolean requeue) {
-        return node.basicRecover(true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Tx.SelectOk txSelect() {
-        if (confirmMode) {
-            throw new IllegalStateException("Once a channel is in confirm mode, it cannot be made transactional");
-        }
-        if (transaction == null) {
-            transaction = new Transaction(this.node);
-        }
-        return new AMQImpl.Tx.SelectOk();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Tx.CommitOk txCommit() {
-        if (transaction == null) {
-            throw new IllegalStateException("No started transaction (make sure you called txSelect before txCommit");
-        }
-        transaction.commit();
-        return new AMQImpl.Tx.CommitOk();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Tx.RollbackOk txRollback() {
-        if (transaction == null) {
-            throw new IllegalStateException("No started transaction (make sure you called txSelect before txRollback");
-        }
-        transaction = new Transaction(this.node);
-        return new AMQImpl.Tx.RollbackOk();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AMQP.Confirm.SelectOk confirmSelect() {
-        if (transaction != null) {
-            throw new IllegalStateException("A transactional channel cannot be put into confirm mode");
-        }
-        confirmMode = true;
-        return new AMQImpl.Confirm.SelectOk();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long getNextPublishSeqNo() {
-        if (!confirmMode) {
-            return 0L;
-        } else {
-            return nextPublishSeqNo;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean waitForConfirms() throws IllegalStateException {
-        if (!confirmMode) {
-            throw new IllegalStateException("Not in confirm mode");
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean waitForConfirms(long timeout) throws IllegalStateException {
-        return waitForConfirms();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void waitForConfirmsOrDie() {
-        waitForConfirms();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void waitForConfirmsOrDie(long timeout) {
-        waitForConfirms(timeout);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void asyncRpc(Method method) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Command rpc(Method method) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long messageCount(String queue) {
-        return node.messageCount(lastGeneratedIfEmpty(queue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public long consumerCount(String queue) {
-        return node.consumerCount(lastGeneratedIfEmpty(queue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CompletableFuture<Command> asyncCompletableRpc(Method method) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addShutdownListener(ShutdownListener listener) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeShutdownListener(ShutdownListener listener) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ShutdownSignalException getCloseReason() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void notifyListeners() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOpen() {
-        return opened.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private AMQP.BasicProperties nullToEmpty(AMQP.BasicProperties props) {
@@ -711,14 +626,15 @@ public class MockChannel implements Channel {
     }
 
     public MetricsCollectorWrapper getMetricsCollector() {
-        return metricsCollectorWrapper;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<MockQueue> getQueue(String queueName) {
-        return node.getQueue(queueName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class ReturnListenerAdapter implements ReturnListener {
+
         private final ReturnCallback callback;
 
         private ReturnListenerAdapter(ReturnCallback callback) {
@@ -727,20 +643,17 @@ public class MockChannel implements Channel {
 
         @Override
         public void handleReturn(int replyCode, String replyText, String exchange, String routingKey, AMQP.BasicProperties properties, byte[] body) {
-            callback.handle(new Return(replyCode, replyText, exchange, routingKey, properties, body));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
-            ReturnListenerAdapter that = (ReturnListenerAdapter) o;
-            return callback.equals(that.callback);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(callback);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

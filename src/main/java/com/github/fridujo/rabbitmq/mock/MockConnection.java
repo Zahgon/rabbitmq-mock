@@ -6,7 +6,6 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import com.github.fridujo.rabbitmq.mock.metrics.MetricsCollectorWrapper;
 import com.rabbitmq.client.AMQP;
 import com.rabbitmq.client.AlreadyClosedException;
@@ -25,11 +24,17 @@ import com.rabbitmq.client.impl.Version;
 public class MockConnection implements Connection {
 
     private final AtomicBoolean opened = new AtomicBoolean(true);
+
     private final AtomicInteger channelSequence = new AtomicInteger();
+
     private final MockNode mockNode;
+
     private final MetricsCollectorWrapper metricsCollectorWrapper;
+
     private final InetAddress address;
+
     private final DefaultExceptionHandler exceptionHandler = new DefaultExceptionHandler();
+
     private String id;
 
     public MockConnection(MockNode mockNode, MetricsCollectorWrapper metricsCollectorWrapper) {
@@ -41,159 +46,151 @@ public class MockConnection implements Connection {
 
     @Override
     public InetAddress getAddress() {
-        return address;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getPort() {
-        return com.rabbitmq.client.ConnectionFactory.DEFAULT_AMQP_PORT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getChannelMax() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getFrameMax() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int getHeartbeat() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> getClientProperties() {
-        return AMQConnection.defaultClientProperties();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getClientProvidedName() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Map<String, Object> getServerProperties() {
-        return Collections.singletonMap("version",
-            LongStringHelper.asLongString(new Version(AMQP.PROTOCOL.MAJOR, AMQP.PROTOCOL.MINOR).toString()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MockChannel createChannel() throws AlreadyClosedException {
-        return createChannel(channelSequence.incrementAndGet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MockChannel createChannel(int channelNumber) throws AlreadyClosedException {
-        if (!isOpen()) {
-            throw new AlreadyClosedException(new ShutdownSignalException(false, true, null, this));
-        }
-        return new MockChannel(channelNumber, mockNode, this, metricsCollectorWrapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        close(AMQP.REPLY_SUCCESS, "OK");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close(int closeCode, String closeMessage) {
-        close(closeCode, closeMessage, -1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close(int timeout) {
-        close(AMQP.REPLY_SUCCESS, "OK", timeout);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close(int closeCode, String closeMessage, int timeout) {
-        metricsCollectorWrapper.closeConnection(this);
-        opened.set(false);
-        mockNode.close(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void abort() {
-        abort(AMQP.REPLY_SUCCESS, "OK");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void abort(int closeCode, String closeMessage) {
-        abort(closeCode, closeMessage, -1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void abort(int timeout) {
-        abort(AMQP.REPLY_SUCCESS, "OK", timeout);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void abort(int closeCode, String closeMessage, int timeout) {
-        close(closeCode, closeMessage, timeout);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addBlockedListener(BlockedListener listener) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BlockedListener addBlockedListener(BlockedCallback blockedCallback, UnblockedCallback unblockedCallback) {
-        // do nothing
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean removeBlockedListener(BlockedListener listener) {
-        // do nothing
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clearBlockedListeners() {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ExceptionHandler getExceptionHandler() {
-        return exceptionHandler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addShutdownListener(ShutdownListener listener) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void removeShutdownListener(ShutdownListener listener) {
-        // do nothing
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ShutdownSignalException getCloseReason() {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void notifyListeners() {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isOpen() {
-        return opened.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -3,7 +3,6 @@ package com.github.fridujo.rabbitmq.mock.metrics;
 import com.rabbitmq.client.Channel;
 import com.rabbitmq.client.Connection;
 import com.rabbitmq.client.ConnectionFactory;
-
 import static com.github.fridujo.rabbitmq.mock.tool.Classes.missingClass;
 
 public interface MetricsCollectorWrapper {
@@ -35,18 +34,11 @@ public interface MetricsCollectorWrapper {
     class Builder {
 
         public static MetricsCollectorWrapper build(ConnectionFactory connectionFactory) {
-            return build(MetricsCollectorWrapper.Builder.class.getClassLoader(), connectionFactory);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public static MetricsCollectorWrapper build(ClassLoader classLoader, ConnectionFactory connectionFactory) {
-            final MetricsCollectorWrapper metricsCollectorWrapper;
-            if (missingClass(classLoader, "com.rabbitmq.client.MetricsCollector")) {
-                metricsCollectorWrapper = new NoopMetricsCollectorWrapper();
-
-            } else {
-                metricsCollectorWrapper = new ImplementedMetricsCollectorWrapper(connectionFactory);
-            }
-            return metricsCollectorWrapper;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

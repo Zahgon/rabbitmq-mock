@@ -1,7 +1,6 @@
 package com.github.fridujo.rabbitmq.mock;
 
 import static com.github.fridujo.rabbitmq.mock.exchange.MockExchangeCreator.creatorWithExchangeType;
-
 import com.github.fridujo.rabbitmq.mock.exchange.ConsistentHashExchange;
 import com.github.fridujo.rabbitmq.mock.exchange.TypedMockExchangeCreator;
 import com.rabbitmq.client.ConnectionFactory;
@@ -12,8 +11,7 @@ public abstract class ConfigurableConnectionFactory<T extends ConfigurableConnec
 
     @SuppressWarnings("unchecked")
     public T withAdditionalExchange(TypedMockExchangeCreator mockExchangeCreator) {
-        mockNode.getConfiguration().registerAdditionalExchangeCreator(mockExchangeCreator);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -23,8 +21,6 @@ public abstract class ConfigurableConnectionFactory<T extends ConfigurableConnec
      * @return  this {@link ConfigurableConnectionFactory} instance (for chaining)
      */
     public T enableConsistentHashPlugin() {
-        return withAdditionalExchange(
-            creatorWithExchangeType(ConsistentHashExchange.TYPE, ConsistentHashExchange::new)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

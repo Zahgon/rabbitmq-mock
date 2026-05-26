@@ -1,24 +1,32 @@
 package com.github.fridujo.rabbitmq.mock;
 
 import static java.util.Collections.emptyMap;
-
 import java.util.Arrays;
 import java.util.Map;
 import java.util.Optional;
 
 public class AmqArguments {
+
     public static final String DEAD_LETTER_EXCHANGE_KEY = "x-dead-letter-exchange";
+
     public static final String DEAD_LETTER_ROUTING_KEY_KEY = "x-dead-letter-routing-key";
+
     public static final String MESSAGE_TTL_KEY = "x-message-ttl";
+
     public static final String QUEUE_MAX_LENGTH_KEY = "x-max-length";
+
     public static final String QUEUE_MAX_LENGTH_BYTES_KEY = "x-max-length-bytes";
+
     public static final String OVERFLOW_KEY = "x-overflow";
+
     public static final String MAX_PRIORITY_KEY = "x-max-priority";
+
     private final String ALTERNATE_EXCHANGE_KEY = "alternate-exchange";
+
     private final Map<String, Object> arguments;
 
     public static AmqArguments empty() {
-        return new AmqArguments(emptyMap());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public AmqArguments(Map<String, Object> arguments) {
@@ -26,61 +34,47 @@ public class AmqArguments {
     }
 
     public Optional<ReceiverPointer> getAlternateExchange() {
-        return string(ALTERNATE_EXCHANGE_KEY)
-            .map(aeName -> new ReceiverPointer(ReceiverPointer.Type.EXCHANGE, aeName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<ReceiverPointer> getDeadLetterExchange() {
-        return string(DEAD_LETTER_EXCHANGE_KEY)
-            .map(aeName -> new ReceiverPointer(ReceiverPointer.Type.EXCHANGE, aeName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<String> getDeadLetterRoutingKey() {
-        return string(DEAD_LETTER_ROUTING_KEY_KEY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<Integer> queueLengthLimit() {
-        return positiveInteger(QUEUE_MAX_LENGTH_KEY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<Integer> queueLengthBytesLimit() {
-        return positiveInteger(QUEUE_MAX_LENGTH_BYTES_KEY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Overflow overflow() {
-        return string(OVERFLOW_KEY)
-            .flatMap(Overflow::parse)
-            .orElse(Overflow.DROP_HEAD);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<Long> getMessageTtlOfQueue() {
-        return Optional.ofNullable(arguments.get(MESSAGE_TTL_KEY))
-            .filter(aeObject -> aeObject instanceof Number)
-            .map(Number.class::cast)
-            .map(number -> number.longValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Optional<Short> queueMaxPriority() {
-        return positiveInteger(MAX_PRIORITY_KEY)
-            .filter(i -> i < 256)
-            .map(Integer::shortValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Optional<Integer> positiveInteger(String key) {
-        return Optional.ofNullable(arguments.get(key))
-            .filter(aeObject -> aeObject instanceof Number)
-            .map(Number.class::cast)
-            .map(num -> num.intValue())
-            .filter(i -> i > 0);
+        return Optional.ofNullable(arguments.get(key)).filter(aeObject -> aeObject instanceof Number).map(Number.class::cast).map(num -> num.intValue()).filter(i -> i > 0);
     }
 
     private Optional<String> string(String key) {
-        return Optional.ofNullable(arguments.get(key))
-            .filter(aeObject -> aeObject instanceof String)
-            .map(String.class::cast);
+        return Optional.ofNullable(arguments.get(key)).filter(aeObject -> aeObject instanceof String).map(String.class::cast);
     }
 
     public enum Overflow {
+
         DROP_HEAD("drop-head"), REJECT_PUBLISH("reject-publish");
 
         private final String stringValue;
@@ -95,7 +89,7 @@ public class AmqArguments {
 
         @Override
         public String toString() {
-            return stringValue;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

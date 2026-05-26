@@ -1,17 +1,16 @@
 package com.github.fridujo.rabbitmq.mock.exchange;
 
 import java.util.Map;
-
 import com.rabbitmq.client.AMQP;
-
 import com.github.fridujo.rabbitmq.mock.MockNode;
 import com.github.fridujo.rabbitmq.mock.ReceiverPointer;
 
 public class MockDefaultExchange implements MockExchange {
 
     public static final String TYPE = "default";
+
     public static final String NAME = "";
-    
+
     private final MockNode node;
 
     public MockDefaultExchange(MockNode mockNode) {
@@ -20,26 +19,26 @@ public class MockDefaultExchange implements MockExchange {
 
     @Override
     public boolean publish(String previousExchangeName, String routingKey, AMQP.BasicProperties props, byte[] body) {
-        return node.getQueue(routingKey).map(q -> q.publish(NAME, routingKey, props, body)).orElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String getType() {
-        return TYPE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void bind(ReceiverPointer receiver, String routingKey, Map<String, Object> arguments) {
-        // nothing needed
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void unbind(ReceiverPointer pointer, String routingKey, Map<String, Object> arguments) {
-        // nothing needed
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ReceiverPointer pointer() {
-        throw new IllegalStateException("No ReceiverPointer (internal use) should be needed for the default exchange");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

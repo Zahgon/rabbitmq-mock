@@ -1,15 +1,19 @@
 package com.github.fridujo.rabbitmq.mock;
 
 import com.rabbitmq.client.AMQP;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class Transaction implements TransactionalOperations {
+
     private final MockNode mockNode;
+
     private final List<PublishedMessage> publishedMessages = new ArrayList<>();
+
     private final List<Reject> rejects = new ArrayList<>();
+
     private final List<Nack> nacks = new ArrayList<>();
+
     private final List<Ack> acks = new ArrayList<>();
 
     public Transaction(MockNode mockNode) {
@@ -17,53 +21,41 @@ public class Transaction implements TransactionalOperations {
     }
 
     public void commit() {
-        publishedMessages.forEach(publishedMessage -> mockNode.basicPublish(
-            publishedMessage.exchange,
-            publishedMessage.routingKey,
-            publishedMessage.mandatory,
-            publishedMessage.immediate,
-            publishedMessage.props,
-            publishedMessage.body
-        ));
-        publishedMessages.clear();
-
-        rejects.forEach(reject -> mockNode.basicReject(reject.deliveryTag, reject.requeue));
-        rejects.clear();
-
-        nacks.forEach(nack -> mockNode.basicNack(nack.deliveryTag, nack.multiple, nack.requeue));
-        nacks.clear();
-
-        acks.forEach(ack -> mockNode.basicAck(ack.deliveryTag, ack.multiple));
-        acks.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean basicPublish(String exchange, String routingKey, boolean mandatory, boolean immediate, AMQP.BasicProperties props, byte[] body) {
-        publishedMessages.add(new PublishedMessage(exchange, routingKey, mandatory, immediate, props, body));
-        return true;//behavior is not defined in spec
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicReject(long deliveryTag, boolean requeue) {
-        rejects.add(new Reject(deliveryTag, requeue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicNack(long deliveryTag, boolean multiple, boolean requeue) {
-        nacks.add(new Nack(deliveryTag, multiple, requeue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void basicAck(long deliveryTag, boolean multiple) {
-        acks.add(new Ack(deliveryTag, multiple));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class PublishedMessage {
+
         private final String exchange;
+
         private final String routingKey;
+
         private final boolean mandatory;
+
         private final boolean immediate;
+
         private final AMQP.BasicProperties props;
+
         private final byte[] body;
 
         private PublishedMessage(String exchange, String routingKey, boolean mandatory, boolean immediate, AMQP.BasicProperties props, byte[] body) {
@@ -77,7 +69,9 @@ public class Transaction implements TransactionalOperations {
     }
 
     private static class Reject {
+
         private final long deliveryTag;
+
         private final boolean requeue;
 
         private Reject(long deliveryTag, boolean requeue) {
@@ -87,8 +81,11 @@ public class Transaction implements TransactionalOperations {
     }
 
     private static class Nack {
+
         private final long deliveryTag;
+
         private final boolean multiple;
+
         private final boolean requeue;
 
         private Nack(long deliveryTag, boolean multiple, boolean requeue) {
@@ -99,7 +96,9 @@ public class Transaction implements TransactionalOperations {
     }
 
     private static class Ack {
+
         private final long deliveryTag;
+
         private final boolean multiple;
 
         private Ack(long deliveryTag, boolean multiple) {
